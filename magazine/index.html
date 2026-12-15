@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090f2c"><title>Issue 001 | The AI Venture Review™</title>
+<meta name="theme-color" content="#090f2c"><title>Issue 002 | The AI Venture Review™</title>
 <link rel="stylesheet" href="../assets/style.css">
 <style>
 :root{color-scheme:dark;--bg:#090f2c;--panel:#142346;--line:#536d9d;--text:#f3f6ff;--muted:#bac6df;--yellow:#ffdf4b;--cyan:#16c8f2}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif}a{color:inherit}header.magazine-legacy{position:relative;z-index:10;background:#0b1433;border-bottom:1px solid #30436e;padding:18px max(16px,4vw);display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:clamp(16px,2.6vw,23px);font-weight:850;text-decoration:none;letter-spacing:-.03em}.brand span{color:var(--cyan)}.tag{font-size:10px;letter-spacing:.17em;color:var(--muted);font-weight:750;margin-top:6px}.menu{position:relative}
@@ -40,19 +40,19 @@ main#main-content{max-width:1140px;padding:52px 18px 60px}
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a><header class="site-header"><nav class="wrap nav"><a class="logo" href="../index.html">THE <span>AI VENTURE REVIEW™</span><small>PRACTICAL AI · AUTOMATION · INNOVATION</small></a><div class="navlinks"><a href="../magazine/" aria-current="page">Magazine</a><a href="../field-guide/">Field Guide</a><a href="../resources/">Resource Vault</a><a href="../advertise/">Advertise</a><a href="../subscribe/">Subscribe</a><a href="../links/">Quick Links</a></div><details class="mobile-nav"><summary aria-label="Open navigation menu">Menu</summary><div class="navlinks"><a href="../magazine/" aria-current="page">Magazine</a><a href="../field-guide/">Field Guide</a><a href="../resources/">Resource Vault</a><a href="../advertise/">Advertise</a><a href="../subscribe/">Subscribe</a><a href="../links/">Quick Links</a></div></details></nav></header>
-<main id="main-content"><h1>Read Issue 001 online</h1><p class="sub">AI Agents at Work · November 2026 · 24 pages</p>
+<main id="main-content"><h1 id="issue-title">Read Issue 002 online</h1><p class="sub" id="issue-sub">The Enterprise AI Playbook · December 2026 · 24 pages</p><p><label for="issue-select">Choose edition: </label><select id="issue-select"><option value="002">Issue 002 — December 2026</option><option value="001">Issue 001 — November 2026</option></select></p>
 <div class="toolbar"><button class="btn" id="prev" type="button">← Previous</button><label for="page-select">Page</label><select id="page-select" aria-label="Choose magazine page"></select><span id="page-total">of 24</span><button class="btn primary" id="next" type="button">Next →</button><button class="btn" id="full" type="button">⛶ Fullscreen</button></div>
 <div id="status" class="status" role="status" aria-live="polite">Loading flipbook…</div>
 <div class="reader" id="reader"><div id="flipbook"></div><div class="fallback" id="fallback"><img id="fallback-img" alt="Magazine page 1 of 24"></div></div>
 <p class="hint">Portrait: one page. Landscape on sufficiently wide screens: two facing pages. Swipe or use the controls to turn pages. The front cover appears on its own.</p>
-<div class="links"><a href="issue-001-preview.pdf" download>Download full PDF</a><a href="issue-001-preview.pdf" target="_blank" rel="noopener">Open PDF separately</a></div>
+<div class="links"><a id="download-pdf" href="issue-002-december-2026.pdf" download>Download full PDF</a><a id="open-pdf" href="issue-002-december-2026.pdf" target="_blank" rel="noopener">Open PDF separately</a></div>
 </main><footer class="footer"><div class="wrap"><span>© 2026 The AI Venture Review™ · Global AI insights and practical tools</span><span><a href="../contact/">Contact</a> · <a href="../links/">Quick Links</a></span></div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id), select=$('page-select'),prev=$('prev'),next=$('next'),status=$('status'),book=$('flipbook'),fallback=$('fallback'),fallbackImg=$('fallback-img');
-let flip=null,current=0,images=[],count=0,usingFallback=false;
+const editions={'001':{file:'issue-001-preview.pdf',title:'AI Agents at Work',month:'November 2026'},'002':{file:'issue-002-december-2026.pdf',title:'The Enterprise AI Playbook',month:'December 2026'}};const edition=new URLSearchParams(location.search).get('issue')==='001'?'001':'002',info=editions[edition];$('issue-select').value=edition;$('issue-select').addEventListener('change',e=>{location.href='?issue='+e.target.value});$('issue-title').textContent='Read Issue '+edition+' online';$('issue-sub').textContent=info.title+' · '+info.month+' · 24 pages';document.title='Issue '+edition+' | The AI Venture Review™';$('download-pdf').href=info.file;$('open-pdf').href=info.file;let flip=null,current=0,images=[],count=0,usingFallback=false,pageRatio=850/640;prev.disabled=true;next.disabled=true;
 function update(i){current=Math.max(0,Math.min(count-1,i));select.value=String(current);prev.disabled=current===0;next.disabled=current===count-1;if(usingFallback&&images[current]){fallbackImg.src=images[current];fallbackImg.alt='Magazine page '+(current+1)+' of '+count}status.textContent='Page '+(current+1)+' of '+count}
 function fallbackMode(message){usingFallback=true;book.style.display='none';fallback.style.display='block';update(current);if(message)status.textContent=message}
 function go(i){i=Math.max(0,Math.min(count-1,i));if(flip){flip.flip(i)}else update(i)}
@@ -63,13 +63,13 @@ async function init(){
 if(!window.pdfjsLib){status.textContent='PDF reader unavailable. Use the download or open PDF link below.';return}
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 try{
-const pdf=await pdfjsLib.getDocument('issue-001-preview.pdf').promise;count=pdf.numPages;
+const pdf=await pdfjsLib.getDocument(info.file).promise;count=pdf.numPages;
 select.replaceChildren();for(let i=0;i<count;i++){const opt=document.createElement('option');opt.value=i;opt.textContent=i+1;select.append(opt)}
 $('page-total').textContent='of '+count;
-for(let i=1;i<=count;i++){status.textContent='Preparing page '+i+' of '+count+'…';const page=await pdf.getPage(i);const base=page.getViewport({scale:1});const viewport=page.getViewport({scale:Math.min(1.5,850/base.width)});const canvas=document.createElement('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);await page.render({canvasContext:canvas.getContext('2d',{alpha:false}),viewport}).promise;images.push(canvas.toDataURL('image/jpeg',0.88));canvas.width=0;canvas.height=0;page.cleanup();if(i%3===0)await new Promise(resolve=>setTimeout(resolve,0))}
+for(let i=1;i<=count;i++){status.textContent='Preparing page '+i+' of '+count+'…';const page=await pdf.getPage(i);const base=page.getViewport({scale:1});if(i===1)pageRatio=base.height/base.width;const viewport=page.getViewport({scale:Math.min(2,1000/base.width)});const canvas=document.createElement('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);await page.render({canvasContext:canvas.getContext('2d',{alpha:false}),viewport}).promise;images.push(canvas.toDataURL('image/jpeg',0.88));canvas.width=0;canvas.height=0;page.cleanup();if(i%3===0)await new Promise(resolve=>setTimeout(resolve,0))}
 if(!window.St?.PageFlip){fallbackMode('Flip animation unavailable — single-page reader ready.');return}
 try{const pages=images.map((src,i)=>{const div=document.createElement('div');div.className='page';if(i===0)div.dataset.density='hard';const img=document.createElement('img');img.src=src;img.alt='Magazine page '+(i+1)+' of '+count;img.draggable=false;div.append(img);book.append(div);return div});
-flip=new St.PageFlip(book,{width:640,height:850,size:'stretch',minWidth:180,maxWidth:640,minHeight:240,maxHeight:850,drawShadow:true,flippingTime:650,usePortrait:true,startPage:0,showCover:true,mobileScrollSupport:true,autoSize:true,maxShadowOpacity:.35,clickEventForward:true});
+flip=new St.PageFlip(book,{width:640,height:Math.round(640*pageRatio),size:'stretch',minWidth:180,maxWidth:640,minHeight:Math.round(180*pageRatio),maxHeight:Math.round(640*pageRatio),drawShadow:true,flippingTime:650,usePortrait:true,startPage:0,showCover:true,mobileScrollSupport:true,autoSize:true,maxShadowOpacity:.35,clickEventForward:true});
 flip.loadFromHTML(pages);flip.on('flip',e=>update(e.data));update(0)
 }catch(e){console.error(e);fallbackMode('Single-page reader ready.')}
 }catch(e){console.error(e);status.textContent='Unable to load magazine. Use the download or open PDF link below.'}
